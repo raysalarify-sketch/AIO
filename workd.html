@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WORKD — 운영의 짐을 덜다</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;900&family=DM+Mono:wght@400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#09090f;--bg2:#111119;--bg3:#18181f;--bg4:#202028;--bg5:#28282f;
+  --line:rgba(255,255,255,0.07);--line2:rgba(255,255,255,0.13);--line3:rgba(255,255,255,0.2);
+  --text:#f0f0f8;--muted:#8080a0;--muted2:#50505e;
+  --v:#7b61ff;--vl:rgba(123,97,255,0.15);--vb:rgba(123,97,255,0.3);
+  --g:#00d4aa;--gl:rgba(0,212,170,0.12);--gb:rgba(0,212,170,0.28);
+  --r:#ff5f87;--rl:rgba(255,95,135,0.12);
+  --y:#f0c040;--yl:rgba(240,192,64,0.12);
+  --o:#ff8c42;--ol:rgba(255,140,66,0.12);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Pretendard',sans-serif;font-size:14px;line-height:1.6;overflow-x:hidden}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--bg5);border-radius:2px}
+input,select,textarea,button{font-family:inherit}
+a{text-decoration:none;color:inherit}
+
+/* ══ PAGE SYSTEM ══ */
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+
+/* ══ NAV ══ */
+#nav{position:fixed;top:0;left:0;right:0;z-index:500;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;background:rgba(9,9,15,0.9);backdrop-filter:blur(24px);border-bottom:1px solid var(--line)}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:0.12em;color:var(--text);cursor:pointer;display:flex;align-items:center;gap:8px}
+.nav-logo .ldot{width:7px;height:7px;background:var(--g);border-radius:50%;animation:blink 2.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.nav-links{display:flex;gap:6px}
+.nav-link{padding:7px 14px;border-radius:8px;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;transition:all .18s}
+.nav-link:hover{color:var(--text);background:var(--bg3)}
+.nav-link.active{color:var(--text);background:var(--bg3)}
+.nav-right{display:flex;gap:10px;align-items:center}
+.nav-notif{position:relative;width:36px;height:36px;border-radius:9px;background:var(--bg3);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;transition:background .18s}
+.nav-notif:hover{background:var(--bg4)}
+.notif-dot{position:absolute;top:7px;right:7px;width:7px;height:7px;background:var(--r);border-radius:50%;border:2px solid var(--bg)}
+.nav-avatar{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--v),var(--g));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;cursor:pointer;color:#fff}
+.btn-nav{padding:8px 18px;border-radius:8px;background:var(--v);color:#fff;border:none;font-size:13px;font-weight:600;cursor:pointer;transition:opacity .18s,transform .15s}
+.btn-nav:hover{opacity:.85;transform:translateY(-1px)}
+
+/* ══ LANDING ══ */
+#pg-home{padding-top:60px}
+.hero{min-height:calc(100vh - 60px);display:flex;flex-direction:column;justify-content:center;padding:0 40px 60px;position:relative;overflow:hidden}
+.hero-noise{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none}
+.hero-glow{position:absolute;pointer-events:none}
+.hero-glow.g1{width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(123,97,255,.16),transparent 65%);top:-200px;left:-200px;animation:gd 14s ease-in-out infinite}
+.hero-glow.g2{width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(0,212,170,.13),transparent 65%);bottom:-100px;right:-50px;animation:gd 12s ease-in-out infinite 3s}
+.hero-glow.g3{width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,95,135,.1),transparent 65%);top:50%;right:200px;animation:gd 10s ease-in-out infinite 1s}
+@keyframes gd{0%,100%{transform:translate(0,0)}50%{transform:translate(25px,30px)}}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,black,transparent);opacity:.5;pointer-events:none}
+
+.hero-inner{position:relative;max-width:960px}
+.hero-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:100px;background:rgba(123,97,255,.1);border:1px solid rgba(123,97,255,.25);font-size:12px;font-weight:600;color:#b0a5ff;letter-spacing:.05em;text-transform:uppercase;margin-bottom:30px;animation:fu .7s ease both}
+.hero-pill .pp{width:5px;height:5px;background:var(--v);border-radius:50%;animation:blink 2s infinite}
+.hero h1{font-size:clamp(44px,7vw,88px);font-weight:900;line-height:1.05;letter-spacing:-.03em;margin-bottom:24px;animation:fu .7s .1s ease both}
+.hero h1 .acc{color:var(--v)}
+.hero h1 .accg{color:var(--g)}
+.hero-sub{font-size:17px;color:var(--muted);line-height:1.85;max-width:520px;margin-bottom:44px;animation:fu .7s .2s ease both;font-weight:400}
+.hero-acts{display:flex;gap:12px;flex-wrap:wrap;animation:fu .7s .3s ease both}
+.btn-primary{padding:13px 28px;background:var(--v);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;transition:transform .2s,box-shadow .2s;letter-spacing:-.01em}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(123,97,255,.35)}
+.btn-outline{padding:13px 24px;background:transparent;color:var(--muted);border:1px solid var(--line2);border-radius:10px;font-size:14px;font-weight:500;cursor:pointer;transition:all .18s}
+.btn-outline:hover{border-color:var(--line3);color:var(--text)}
+.hero-stats{display:flex;gap:48px;margin-top:60px;padding-top:40px;border-top:1px solid var(--line);animation:fu .7s .4s ease both}
+.hs-n{font-family:'DM Mono',monospace;font-size:28px;font-weight:500;color:var(--text);letter-spacing:-.04em}
+.hs-l{font-size:12px;color:var(--muted);margin-top:3px}
+@keyframes fu{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── HOW ── */
+.section{padding:96px 40px}
+.sec-label{font-family:'DM Mono',monospace;font-size:11px;font-weight:500;letter-spacing:.14em;color:var(--v);text-transform:uppercase;margin-bottom:14px}
+.sec-title{font-size:clamp(28px,4vw,46px);font-weight:900;letter-spacing:-.03em;line-height:1.1;margin-bottom:14px}
+.sec-desc{font-size:16px;color:var(--muted);max-width:520px;line-height:1.85;margin-bottom:52px}
+
+.how-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.how-card{background:var(--bg2);padding:42px;transition:background .2s;cursor:default}
+.how-card:hover{background:var(--bg3)}
+.how-num{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted2);letter-spacing:.1em;margin-bottom:20px}
+.how-ico{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:21px;margin-bottom:18px}
+.how-card h3{font-size:18px;font-weight:700;letter-spacing:-.02em;margin-bottom:10px}
+.how-card p{font-size:14px;color:var(--muted);line-height:1.8}
+
+/* ── SERVICES TAB ── */
+.svc-wrap{display:grid;grid-template-columns:260px 1fr;gap:24px}
+.stabs{display:flex;flex-direction:column;gap:4px;position:sticky;top:76px}
+.stab{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:10px;cursor:pointer;border:1px solid transparent;transition:all .18s}
+.stab:hover{background:var(--bg3)}
+.stab.on{background:var(--bg3);border-color:var(--line2)}
+.stab-ico{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.stab-name{font-size:13px;font-weight:700}
+.stab.on .stab-name{color:var(--v)}
+.stab-sub{font-size:11px;color:var(--muted2)}
+.spanel{display:none;animation:fu .3s ease}
+.spanel.on{display:block}
+.sp-head{background:var(--bg2);border:1px solid var(--line);border-radius:16px 16px 0 0;padding:30px 34px;border-bottom:none}
+.sp-title{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-bottom:8px}
+.sp-desc{font-size:14px;color:var(--muted);line-height:1.8}
+.sp-body{background:var(--bg2);border:1px solid var(--line);border-radius:0 0 16px 16px;padding:26px 34px}
+.task-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px}
+.task-card{display:flex;gap:12px;padding:14px 16px;background:var(--bg3);border:1px solid var(--line);border-radius:10px;transition:border-color .18s}
+.task-card:hover{border-color:var(--line2)}
+.tc-ico{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;margin-top:1px}
+.tc-name{font-size:13px;font-weight:700;margin-bottom:2px}
+.tc-desc{font-size:12px;color:var(--muted);line-height:1.6}
+.opt-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt-card{padding:20px;border-radius:12px;border:1px solid var(--line)}
+.opt-badge{display:inline-block;padding:3px 10px;border-radius:6px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+.opt-card h4{font-size:14px;font-weight:700;margin-bottom:6px}
+.opt-card p{font-size:12px;color:var(--muted);line-height:1.75}
+
+/* ── MARKET ── */
+.mkt-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:36px;flex-wrap:wrap;gap:16px}
+.mkt-filters{display:flex;gap:8px;flex-wrap:wrap}
+.mf{padding:7px 16px;border-radius:8px;background:var(--bg3);border:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:600;cursor:pointer;transition:all .18s}
+.mf:hover,.mf.on{background:var(--vl);border-color:var(--vb);color:#b0a5ff}
+.mkt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.mc{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:24px;cursor:pointer;transition:transform .22s,border-color .22s,box-shadow .22s;position:relative;overflow:hidden}
+.mc:hover{transform:translateY(-4px);border-color:var(--line2);box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.mc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+.mc-ico{width:46px;height:46px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.mc-tag{padding:4px 10px;border-radius:6px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.mc h3{font-size:16px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+.mc p{font-size:13px;color:var(--muted);line-height:1.75;margin-bottom:18px}
+.mc-foot{display:flex;align-items:center;justify-content:space-between;padding-top:16px;border-top:1px solid var(--line)}
+.mc-price{font-family:'DM Mono',monospace;font-size:15px;font-weight:500}
+.mc-price span{font-size:11px;color:var(--muted);font-weight:400;margin-left:2px}
+.mc-stars{font-size:11px;color:var(--y);margin-bottom:2px}
+.mc-btn{padding:7px 16px;border-radius:7px;border:1px solid var(--line2);background:transparent;color:var(--muted);font-size:12px;font-weight:600;cursor:pointer;transition:all .18s}
+.mc-btn:hover{background:var(--v);border-color:var(--v);color:#fff}
+.mc-subscribed{padding:7px 16px;border-radius:7px;background:var(--gl);border:1px solid var(--gb);color:var(--g);font-size:12px;font-weight:700}
+
+/* ── DASHBOARD ── */
+.dash{padding:30px 40px;padding-top:90px}
+.dash-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:32px}
+.dash-title{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-bottom:4px}
+.dash-sub{font-size:14px;color:var(--muted)}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px}
+.kpi{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:20px}
+.kpi-n{font-family:'DM Mono',monospace;font-size:30px;font-weight:500;letter-spacing:-.04em;margin-bottom:4px}
+.kpi-l{font-size:12px;color:var(--muted)}
+.kpi-chg{font-size:11px;font-weight:600;margin-top:6px}
+.kpi-chg.up{color:var(--g)}
+.kpi-chg.dn{color:var(--r)}
+.dash-grid{display:grid;grid-template-columns:1fr 380px;gap:20px}
+.dash-card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:24px}
+.dc-title{font-size:14px;font-weight:700;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between}
+.dc-badge{padding:3px 10px;border-radius:6px;font-size:10px;font-weight:700}
+.task-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.task-row:last-child{border:none}
+.tr-ico{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.tr-name{font-size:13px;font-weight:600;margin-bottom:2px}
+.tr-meta{font-size:11px;color:var(--muted)}
+.tr-status{margin-left:auto;padding:4px 10px;border-radius:6px;font-size:11px;font-weight:700;white-space:nowrap}
+.st-run{background:var(--gl);color:var(--g)}
+.st-rev{background:var(--yl);color:var(--y)}
+.st-done{background:rgba(255,255,255,.06);color:var(--muted)}
+.notif-list{display:flex;flex-direction:column;gap:0}
+.notif-item{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.notif-item:last-child{border:none}
+.ni-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.ni-text{font-size:12px;color:var(--muted);line-height:1.7;flex:1}
+.ni-text strong{color:var(--text)}
+.ni-time{font-size:11px;color:var(--muted2);margin-top:2px;white-space:nowrap}
+
+/* ── MY SUBSCRIPTIONS ── */
+.sub-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:28px}
+.sub-card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:20px}
+.sub-ico{font-size:24px;margin-bottom:12px}
+.sub-name{font-size:15px;font-weight:700;margin-bottom:4px}
+.sub-price{font-family:'DM Mono',monospace;font-size:13px;color:var(--g);margin-bottom:10px}
+.sub-renew{font-size:11px;color:var(--muted)}
+.sub-actions{display:flex;gap:8px;margin-top:14px}
+.sub-btn{padding:6px 14px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;transition:all .18s}
+.sb-dash{background:var(--bg3);border:1px solid var(--line);color:var(--muted)}
+.sb-dash:hover{border-color:var(--line2);color:var(--text)}
+.sb-cancel{background:transparent;border:1px solid var(--rl);color:var(--r)}
+.sb-cancel:hover{background:var(--rl)}
+
+/* ── AI CHAT ── */
+.chat-wrap{display:grid;grid-template-columns:260px 1fr;height:calc(100vh - 60px);padding-top:60px}
+.chat-sidebar{background:var(--bg2);border-right:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
+.cs-head{padding:20px;border-bottom:1px solid var(--line)}
+.cs-title{font-size:13px;font-weight:700;margin-bottom:12px}
+.new-chat-btn{width:100%;padding:10px;border-radius:9px;background:var(--v);color:#fff;border:none;font-size:13px;font-weight:700;cursor:pointer;transition:opacity .18s}
+.new-chat-btn:hover{opacity:.85}
+.cs-history{flex:1;overflow-y:auto;padding:12px}
+.ch-item{padding:10px 12px;border-radius:9px;cursor:pointer;font-size:12px;color:var(--muted);transition:all .18s;margin-bottom:2px}
+.ch-item:hover{background:var(--bg3);color:var(--text)}
+.ch-item.on{background:var(--bg4);color:var(--text)}
+.ch-date{font-size:10px;color:var(--muted2);padding:8px 12px 4px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.chat-main{display:flex;flex-direction:column;background:var(--bg);flex:1;overflow:hidden}
+.chat-header{padding:16px 28px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;flex-shrink:0}
+.chat-header .cico{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--v),var(--g));display:flex;align-items:center;justify-content:center;font-size:16px}
+.chat-header h3{font-size:15px;font-weight:700}
+.chat-header p{font-size:12px;color:var(--muted)}
+.chat-status{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--g)}
+.chat-status .sd{width:7px;height:7px;background:var(--g);border-radius:50%;animation:blink 2s infinite}
+.chat-msgs{flex:1;overflow-y:auto;padding:28px;display:flex;flex-direction:column;gap:20px}
+.msg{display:flex;gap:12px;max-width:80%;animation:fu .3s ease}
+.msg.user{align-self:flex-end;flex-direction:row-reverse}
+.msg-ava{width:34px;height:34px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:15px}
+.msg.ai .msg-ava{background:linear-gradient(135deg,var(--v),var(--g))}
+.msg.user .msg-ava{background:var(--bg4);border:1px solid var(--line2)}
+.msg-bubble{padding:13px 16px;border-radius:14px;font-size:14px;line-height:1.75}
+.msg.ai .msg-bubble{background:var(--bg3);border:1px solid var(--line);border-radius:4px 14px 14px 14px}
+.msg.user .msg-bubble{background:var(--v);color:#fff;border-radius:14px 4px 14px 14px}
+.msg-time{font-size:11px;color:var(--muted2);margin-top:5px;text-align:right}
+.msg.user .msg-time{text-align:left}
+.typing-ind{display:flex;gap:5px;align-items:center;padding:4px 0}
+.typing-ind span{width:7px;height:7px;background:var(--muted);border-radius:50%;animation:ty .9s infinite}
+.typing-ind span:nth-child(2){animation-delay:.15s}
+.typing-ind span:nth-child(3){animation-delay:.3s}
+@keyframes ty{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
+.chat-input-area{padding:20px 28px;border-top:1px solid var(--line);flex-shrink:0}
+.chat-input-wrap{display:flex;gap:12px;align-items:flex-end;background:var(--bg3);border:1px solid var(--line2);border-radius:14px;padding:12px 16px;transition:border-color .2s}
+.chat-input-wrap:focus-within{border-color:var(--v)}
+.chat-input{flex:1;background:transparent;border:none;outline:none;color:var(--text);font-size:14px;resize:none;max-height:120px;line-height:1.6;font-family:inherit}
+.chat-input::placeholder{color:var(--muted2)}
+.chat-send{width:36px;height:36px;border-radius:9px;background:var(--v);border:none;color:#fff;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:opacity .18s,transform .15s;flex-shrink:0}
+.chat-send:hover{opacity:.85;transform:scale(1.05)}
+.chat-send:disabled{opacity:.3;cursor:default;transform:none}
+.chat-suggestions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.sug{padding:7px 14px;border-radius:100px;background:var(--bg3);border:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:500;cursor:pointer;transition:all .18s;white-space:nowrap}
+.sug:hover{border-color:var(--vb);color:#b0a5ff;background:var(--vl)}
+
+/* ── INTAKE ── */
+.intake-wrap{max-width:680px;margin:0 auto;padding:40px 40px 60px;padding-top:100px}
+.step-bar{display:flex;align-items:center;gap:0;margin-bottom:48px}
+.step-dot{width:32px;height:32px;border-radius:50%;background:var(--bg3);border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);flex-shrink:0;transition:all .3s}
+.step-dot.done{background:var(--v);border-color:var(--v);color:#fff}
+.step-dot.cur{background:var(--vl);border-color:var(--vb);color:#b0a5ff;box-shadow:0 0 0 4px rgba(123,97,255,.15)}
+.step-line{flex:1;height:1px;background:var(--line)}
+.step-line.done{background:var(--v)}
+.intake-card{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:36px;animation:fu .3s ease}
+.ic-title{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-bottom:8px}
+.ic-sub{font-size:14px;color:var(--muted);margin-bottom:32px;line-height:1.8}
+.form-group{margin-bottom:20px}
+.form-label{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.form-input,.form-select,.form-textarea{width:100%;padding:12px 16px;background:var(--bg3);border:1px solid var(--line2);border-radius:10px;color:var(--text);font-size:14px;outline:none;transition:border-color .2s;-webkit-appearance:none}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--v)}
+.form-select option{background:var(--bg3)}
+.form-textarea{resize:vertical;min-height:100px;line-height:1.7}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cat-opt{padding:16px;border-radius:12px;background:var(--bg3);border:2px solid var(--line);cursor:pointer;transition:all .18s;text-align:center}
+.cat-opt:hover{border-color:var(--vb);background:var(--vl)}
+.cat-opt.sel{border-color:var(--v);background:var(--vl)}
+.cat-opt-ico{font-size:22px;margin-bottom:8px}
+.cat-opt-name{font-size:12px;font-weight:700;margin-bottom:2px}
+.cat-opt-sub{font-size:11px;color:var(--muted)}
+.method-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.method-card{padding:20px;border-radius:12px;border:2px solid var(--line);cursor:pointer;transition:all .18s;background:var(--bg3)}
+.method-card:hover{border-color:var(--vb)}
+.method-card.sel{border-color:var(--v);background:var(--vl)}
+.method-card h4{font-size:14px;font-weight:700;margin-bottom:6px}
+.method-card p{font-size:12px;color:var(--muted);line-height:1.7}
+.intake-nav{display:flex;justify-content:space-between;align-items:center;margin-top:28px}
+.btn-back{padding:10px 22px;border-radius:9px;background:transparent;border:1px solid var(--line2);color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;transition:all .18s}
+.btn-back:hover{border-color:var(--line3);color:var(--text)}
+.btn-next{padding:10px 28px;border-radius:9px;background:var(--v);color:#fff;border:none;font-size:13px;font-weight:700;cursor:pointer;transition:all .18s}
+.btn-next:hover{opacity:.88;transform:translateY(-1px)}
+.success-box{text-align:center;padding:20px 0}
+.success-ico{font-size:56px;margin-bottom:20px}
+.success-box h3{font-size:22px;font-weight:800;margin-bottom:10px;letter-spacing:-.02em}
+.success-box p{font-size:14px;color:var(--muted);line-height:1.8;max-width:380px;margin:0 auto 28px}
+
+/* ── DEVELOPER ── */
+.dev-wrap{padding:40px;padding-top:100px;max-width:1100px}
+.dev-hero{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-bottom:72px}
+.dh-title{font-size:clamp(30px,4vw,48px);font-weight:900;letter-spacing:-.03em;line-height:1.1;margin-bottom:16px}
+.dh-desc{font-size:16px;color:var(--muted);line-height:1.85;margin-bottom:28px}
+.dev-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.dev-stat{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:18px}
+.ds-n{font-family:'DM Mono',monospace;font-size:28px;font-weight:500;letter-spacing:-.04em;margin-bottom:3px}
+.ds-l{font-size:12px;color:var(--muted)}
+.code-terminal{background:var(--bg2);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ct-bar{background:var(--bg3);padding:12px 18px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.ct-dot{width:10px;height:10px;border-radius:50%}
+.ct-title{font-size:12px;color:var(--muted);margin-left:6px;font-family:'DM Mono',monospace}
+.ct-body{padding:20px 22px;font-family:'DM Mono',monospace;font-size:13px;line-height:2}
+.ct-comment{color:var(--muted2)}
+.ct-key{color:var(--v)}
+.ct-val{color:var(--g)}
+.ct-str{color:var(--y)}
+.dev-reg-form{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:32px}
+.dreg-title{font-size:18px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+.dreg-sub{font-size:13px;color:var(--muted);margin-bottom:24px}
+.benefit-list{list-style:none;display:flex;flex-direction:column;gap:13px;margin-bottom:32px}
+.benefit-list li{display:flex;align-items:flex-start;gap:12px;font-size:14px;color:var(--muted);line-height:1.7}
+.bl-ico{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.benefit-list li strong{color:var(--text)}
+
+/* ── PRICING ── */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pc{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:32px 28px;position:relative;transition:transform .2s}
+.pc:hover{transform:translateY(-4px)}
+.pc.feat{border-color:var(--vb);background:rgba(123,97,255,.05)}
+.pc-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--v);color:#fff;padding:4px 16px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;letter-spacing:.04em}
+.pc-name{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.pc-price{font-family:'DM Mono',monospace;font-size:38px;font-weight:500;color:var(--text);letter-spacing:-.04em;margin-bottom:4px}
+.pc-price sub{font-size:15px;font-weight:400;color:var(--muted);vertical-align:baseline;margin-left:4px}
+.pc-unit{font-size:12px;color:var(--muted);margin-bottom:24px}
+.pc-div{height:1px;background:var(--line);margin:20px 0}
+.pc-feats{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+.pc-feats li{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.pc-feats li::before{content:'✓';color:var(--g);font-weight:700;font-size:12px}
+.pc-feats li.off::before{content:'–';color:var(--muted2)}
+.pc-feats li.off{opacity:.5}
+.pc-btn{display:block;width:100%;padding:12px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;border:1px solid var(--line2);background:transparent;color:var(--text);text-align:center;font-family:inherit}
+.pc-btn:hover{background:var(--bg3)}
+.pc.feat .pc-btn{background:var(--v);border-color:var(--v);color:#fff}
+.pc.feat .pc-btn:hover{opacity:.88}
+
+/* ── MODALS ══ */
+.overlay{display:none;position:fixed;inset:0;z-index:800;background:rgba(0,0,0,.75);backdrop-filter:blur(10px);align-items:center;justify-content:center}
+.overlay.open{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--line2);border-radius:20px;width:100%;max-width:560px;padding:36px;position:relative;animation:modalIn .3s cubic-bezier(.34,1.4,.64,1)}
+@keyframes modalIn{from{opacity:0;transform:scale(.93) translateY(14px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-x{position:absolute;top:18px;right:18px;width:30px;height:30px;border:1px solid var(--line2);border-radius:8px;background:transparent;color:var(--muted);font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.modal-x:hover{background:var(--bg3);color:var(--text)}
+.modal h2{font-size:20px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+.modal .msub{font-size:13px;color:var(--muted);margin-bottom:24px;line-height:1.75}
+.mmodal-big{max-width:620px;padding:0;overflow:hidden}
+.mm-head{padding:28px 32px 20px;border-bottom:1px solid var(--line)}
+.mm-body{padding:24px 32px}
+.mm-foot{padding:18px 32px;border-top:1px solid var(--line);display:flex;gap:10px}
+.mm-foot .btn-primary{flex:1}
+.chip-wrap{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{padding:5px 12px;border-radius:6px;background:var(--bg3);border:1px solid var(--line);font-size:12px;color:var(--muted)}
+.trial-box{background:var(--gl);border:1px solid var(--gb);border-radius:12px;padding:16px 18px;margin-top:18px;display:flex;gap:12px}
+.tb-ico{font-size:18px;flex-shrink:0}
+.tb-txt{font-size:13px;color:var(--muted);line-height:1.75}
+.tb-txt strong{color:var(--g)}
+.form-submit{width:100%;padding:13px;background:var(--v);border:none;border-radius:10px;color:#fff;font-size:14px;font-weight:700;cursor:pointer;transition:all .18s;margin-top:10px;font-family:inherit}
+.form-submit:hover{opacity:.88;transform:translateY(-1px)}
+.form-submit:disabled{opacity:.4;cursor:default;transform:none}
+
+/* ── TOAST ── */
+#toast{position:fixed;bottom:28px;right:28px;z-index:999;background:var(--bg3);border:1px solid var(--line2);border-radius:12px;padding:14px 20px;font-size:13px;font-weight:500;display:flex;align-items:center;gap:10px;transform:translateY(70px);opacity:0;transition:all .3s cubic-bezier(.34,1.4,.64,1);pointer-events:none}
+#toast.show{transform:translateY(0);opacity:1}
+
+/* ── UTILS ── */
+.tag-v{background:var(--vl);color:#b0a5ff;border:1px solid var(--vb)}
+.tag-g{background:var(--gl);color:var(--g);border:1px solid var(--gb)}
+.tag-r{background:var(--rl);color:var(--r);border:1px solid rgba(255,95,135,.3)}
+.tag-y{background:var(--yl);color:var(--y);border:1px solid rgba(240,192,64,.3)}
+.tag-o{background:var(--ol);color:var(--o);border:1px solid rgba(255,140,66,.3)}
+.bg-v{background:var(--vl)}.bg-g{background:var(--gl)}.bg-r{background:var(--rl)}.bg-y{background:var(--yl)}.bg-o{background:var(--ol)}
+.c-v{color:var(--v)}.c-g{color:var(--g)}.c-r{color:var(--r)}.c-y{color:var(--y)}
+.sep{height:1px;background:var(--line);margin:0 -40px}
+
+@media(max-width:900px){
+  #nav{padding:0 20px}.nav-links{display:none}
+  .hero,.section,.dash,.intake-wrap,.dev-wrap{padding-left:20px;padding-right:20px}
+  .how-grid,.svc-wrap,.dash-grid,.dev-hero,.price-grid,.form-row,.cat-grid,.method-row,.kpi-row,.sub-grid,.opt-row,.task-grid{grid-template-columns:1fr}
+  .stabs{flex-direction:row;overflow-x:auto;position:static}
+  .chat-wrap{grid-template-columns:1fr}.chat-sidebar{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ NAV ══════════ -->
+<nav id="nav">
+  <div class="nav-logo" onclick="goPage('home')"><div class="ldot"></div>WORKD</div>
+  <div class="nav-links">
+    <div class="nav-link" onclick="goPage('home')">홈</div>
+    <div class="nav-link" onclick="goPage('services')">서비스</div>
+    <div class="nav-link" onclick="goPage('market')">마켓</div>
+    <div class="nav-link" onclick="goPage('developer')">개발자</div>
+    <div class="nav-link" onclick="goPage('pricing')">요금제</div>
+    <div class="nav-link" onclick="goPage('chat')">AI 상담</div>
+  </div>
+  <div class="nav-right">
+    <div class="nav-notif" onclick="goPage('dashboard')" title="대시보드">
+      🔔<div class="notif-dot"></div>
+    </div>
+    <div class="nav-avatar" onclick="goPage('dashboard')">R</div>
+    <button class="btn-nav" onclick="goPage('intake')">업무 접수</button>
+  </div>
+</nav>
+
+<!-- ══════════ HOME ══════════ -->
+<div class="page active" id="pg-home">
+  <div class="hero">
+    <div class="hero-noise"></div>
+    <div class="hero-glow g1"></div><div class="hero-glow g2"></div><div class="hero-glow g3"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-inner">
+      <div class="hero-pill"><div class="pp"></div>업무 자동화 & 운영 위탁 플랫폼</div>
+      <h1>운영의 짐을<br>덜어드립니다.<br><span class="acc">자동화</span>하고, <span class="accg">위탁</span>하고.</h1>
+      <p class="hero-sub">기업·개인·자영업자의 반복 업무를 접수해 솔루션을 제안하거나 직접 운영합니다. 워크드 마켓에서 개발자들의 검증된 자동화 툴도 바로 구독하세요.</p>
+      <div class="hero-acts">
+        <button class="btn-primary" onclick="goPage('intake')">무료로 업무 접수하기</button>
+        <button class="btn-outline" onclick="goPage('chat')">AI 상담 받기 →</button>
+        <button class="btn-outline" onclick="goPage('market')">마켓 둘러보기</button>
+      </div>
+      <div class="hero-stats">
+        <div><div class="hs-n">6+</div><div class="hs-l">업무 카테고리</div></div>
+        <div><div class="hs-n">7일</div><div class="hs-l">무료 트라이얼</div></div>
+        <div><div class="hs-n c-g">70%</div><div class="hs-l">개발자 수익 배분</div></div>
+        <div><div class="hs-n">즉시</div><div class="hs-l">운영 시작 가능</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" style="border-top:1px solid var(--line)">
+    <div class="sec-label">How It Works</div>
+    <div class="sec-title">세 가지 방식으로 돕습니다</div>
+    <p class="sec-desc">업무를 접수하면 워크드가 분석해 가장 적합한 방식을 제안합니다.</p>
+    <div class="how-grid">
+      <div class="how-card"><div class="how-num">01</div><div class="how-ico bg-v">📥</div><h3>업무 접수 & 분석</h3><p>자동화하거나 위탁하고 싶은 업무를 간단히 등록하세요. 워크드 팀이 48시간 내 분석 후 방향을 제안합니다.</p></div>
+      <div class="how-card"><div class="how-num">02</div><div class="how-ico bg-g">🤖</div><h3>자동화 솔루션 연결</h3><p>워크드 마켓의 검증된 솔루션으로 즉시 자동화하거나, 맞춤 개발을 연결해드립니다.</p></div>
+      <div class="how-card"><div class="how-num">03</div><div class="how-ico bg-r">🙌</div><h3>직접 운영 대행</h3><p>SNS, CS, 정산, 발주 등 워크드 팀이 직접 담당해 운영합니다. 대시보드로 언제든 현황 확인.</p></div>
+      <div class="how-card"><div class="how-num">04</div><div class="how-ico bg-y">📊</div><h3>성과 리포트 & 개선</h3><p>월간 성과 리포트를 제공하고 지속적으로 개선점을 제안합니다. 업무가 쌓일수록 효율이 올라갑니다.</p></div>
+    </div>
+  </div>
+
+  <div class="section" style="border-top:1px solid var(--line);text-align:center;padding:80px 40px">
+    <div class="sec-label" style="justify-content:center;display:flex">CTA</div>
+    <div class="sec-title" style="max-width:600px;margin:0 auto 16px">지금 바로 시작하세요</div>
+    <p class="sec-desc" style="max-width:440px;margin:0 auto 32px">첫 상담은 무료입니다. 어떤 업무든 접수만 하면 워크드가 길을 찾아드립니다.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button class="btn-primary" onclick="goPage('intake')">무료로 업무 접수하기</button>
+      <button class="btn-outline" onclick="goPage('chat')">AI 상담 먼저 받기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SERVICES ══════════ -->
+<div class="page" id="pg-services" style="padding-top:60px">
+  <div class="section">
+    <div class="sec-label">Services</div>
+    <div class="sec-title">어떤 업무를 맡길 수 있나요?</div>
+    <p class="sec-desc">6가지 카테고리의 업무를 자동화하거나 직접 운영 대행합니다.</p>
+    <div class="svc-wrap">
+      <div class="stabs">
+        <div class="stab on" onclick="showSvc('data',this)"><div class="stab-ico bg-v">📊</div><div><div class="stab-name">데이터·정산</div><div class="stab-sub">자동화 ★★★★★</div></div></div>
+        <div class="stab" onclick="showSvc('sns',this)"><div class="stab-ico bg-r">📱</div><div><div class="stab-name">SNS·콘텐츠</div><div class="stab-sub">자동화 ★★★★☆</div></div></div>
+        <div class="stab" onclick="showSvc('cs',this)"><div class="stab-ico bg-g">💬</div><div><div class="stab-name">고객 응대</div><div class="stab-sub">자동화 ★★★★★</div></div></div>
+        <div class="stab" onclick="showSvc('stock',this)"><div class="stab-ico bg-y">📦</div><div><div class="stab-name">발주·재고</div><div class="stab-sub">자동화 ★★★★☆</div></div></div>
+        <div class="stab" onclick="showSvc('doc',this)"><div class="stab-ico bg-v">🧾</div><div><div class="stab-name">서류·행정</div><div class="stab-sub">자동화 ★★★☆☆</div></div></div>
+        <div class="stab" onclick="showSvc('monitor',this)"><div class="stab-ico bg-g">🔔</div><div><div class="stab-name">알림·모니터링</div><div class="stab-sub">자동화 ★★★★★</div></div></div>
+      </div>
+      <div id="svc-content">
+        <div class="spanel on" id="sp-data">
+          <div class="sp-head"><div class="sp-title">📊 데이터·정산 자동화</div><div class="sp-desc">매일 반복되는 데이터 수집, 정리, 보고서 작성을 자동화해 인력 낭비를 없앱니다.</div></div>
+          <div class="sp-body">
+            <div class="task-grid">
+              <div class="task-card"><div class="tc-ico bg-v">📈</div><div><div class="tc-name">매출 자동 정산</div><div class="tc-desc">채널별 매출 자동 집계 및 정산 리포트 생성</div></div></div>
+              <div class="task-card"><div class="tc-ico bg-v">📋</div><div><div class="tc-name">엑셀 자동화</div><div class="tc-desc">반복 작업 자동화, 수식·피벗 자동 업데이트</div></div></div>
+              <div class="task-card"><div class="tc-ico bg-v">🗂️</div><div><div class="tc-name">데이터 수집·정리</div><div class="tc-desc">API 연동으로 자동 데이터베이스 구축</div></div></div>
+              <div class="task-card"><div class="tc-ico bg-v">📧</div><div><div class="tc-name">리포트 자동 발송</div><div class="tc-desc">일/주/월간 리포트 생성 후 메일·슬랙 전송</div></div></div>
+            </div>
+            <div class="opt-row">
+              <div class="opt-card"><span class="opt-badge tag-v">자동화</span><h4>마켓 솔루션 구독</h4><p>검증된 자동화 솔루션을 월 구독으로 즉시 적용. 7일 무료 체험.</p><button class="btn-outline" style="margin-top:12px;width:100%;font-size:12px" onclick="goPage('market')">마켓 보기 →</button></div>
+              <div class="opt-card"><span class="opt-badge tag-g">대행</span><h4>직접 운영 대행</h4><p>워크드 팀이 데이터 수집부터 리포트 발송까지 직접 처리합니다.</p><button class="btn-outline" style="margin-top:12px;width:100%;font-size:12px" onclick="goPage('intake')">대행 신청 →</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="spanel" id="sp-sns">
+          <div class="sp-head"><div class="sp-title">📱 SNS·콘텐츠 운영</div><div class="sp-desc">인스타그램, 블로그, 카카오채널 등 SNS 운영을 자동화하거나 직접 대행합니다.</div></div>
+          <div class="sp-body">
+            <div class="task-grid">
+              <div class="task-card"><div class="tc-ico bg-r">📅</div><div><div class="tc-name">게시물 스케줄링</div><div class="tc-desc">최적 시간대 자동 예약 게시, 멀티채널 배포</div></div></div>
+              <div class="task-card"><div class="tc-ico bg-r">✍️</div><div><div class="tc-name">콘텐츠 작성 대행</div><div class="tc-desc">브랜드 톤에 맞는 게시물·캡션 작성 대행</div></div></div>
+              <div class="task-card"><div class="tc-ico bg-r">💬</div><div><div class="tc-name">댓글·DM 관리</div><div class="tc-desc">자동 응답 설정 + 중요 문의 담당자 전달</div></div></div>
+              <div class="task-card"><div class="tc-ico bg-r">📊</div><div><div class="tc-name">성과 분석 리포트</div><div class="tc-desc">도달·참여율·팔로워 변화 자동 리포트</div></div></div>
+            </div>
+            <div class="opt-row">
+              <div class="opt-card"><span class="opt-badge tag-v">자동화</span><h4>PostPilot 솔루션</h4><p>스케줄링·분석 자동화. 마켓에서 7일 무료 체험 가능.</p><button class="btn-outline" style="margin-top:12px;width:100%;font-size:12px" onclick="goPage('market')">마켓 보기 →</button></div>
+              <div class="opt-card"><span class="opt-badge tag-g">대행</span><h4>SNS 직접 운영</h4><p>워크드 편집팀이 기획부터 게시까지 직접 운영합니다.</p><button class="btn-outline" style="margin-top:12px;width:100%;font-size:12px" onclick="goPage('intake')">대행 신청 →</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="spanel" id="sp-cs">
+          <div class="sp-head"><div class="sp-title">💬 고객 응대 자동화</div><div class="sp-desc">반복 문의의 80%를 자동으로 처리하고, 복잡한 케이스만 담당자에게 연결합니다.</div></div>
+          <div class="sp-body">
+            <div class="task-grid">
+              <div class="task-card"><div class="tc-ico bg-g">🤖</div><div><div class="tc-name">카카오톡 챗봇</div><div class="tc-desc">FAQ 자동 응답, 주문 조회, 배송 안내 자동화</div></div></div>
+              <div class="task-card"><div class="tc-ico bg-g">⭐</div><div><div class="tc-name">리뷰 관리</div><div class="tc-desc">네이버·구글 리뷰 모니터링 및 답변 대행</div></div></div>
+              <div class="task-card"><div class="tc-ico bg-g">📞</div><div><div class="tc-name">CS 대행</div><div class="tc-desc">워크드 팀이 실시간 고객 문의 처리 대행</div></div></div>
+              <div class="task-card"><div class="tc-ico bg-g">📝</div><div><div class="tc-name">FAQ 자동화</div><div class="tc-desc">자주 묻는 질문 DB 구축 및 자동 응답</div></div></div>
+            </div>
+            <div class="opt-row">
+              <div class="opt-card"><span class="opt-badge tag-v">자동화</span><h4>QuickDesk 구독</h4><p>카카오채널 연동 AI 챗봇. 마켓에서 바로 체험.</p><button class="btn-outline" style="margin-top:12px;width:100%;font-size:12px" onclick="goPage('market')">마켓 보기 →</button></div>
+              <div class="opt-card"><span class="opt-badge tag-g">대행</span><h4>CS 직접 대행</h4><p>전담 CS 팀이 평일 9–18시 직접 응대합니다.</p><button class="btn-outline" style="margin-top:12px;width:100%;font-size:12px" onclick="goPage('intake')">대행 신청 →</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="spanel" id="sp-stock">
+          <div class="sp-head"><div class="sp-title">📦 발주·재고 관리</div><div class="sp-desc">재고 부족 전 자동으로 알리고 발주까지 연결해 품절 사고를 방지합니다.</div></div>
+          <div class="sp-body">
+            <div class="task-grid">
+              <div class="task-card"><div class="tc-ico bg-y">📉</div><div><div class="tc-name">재고 임계 알림</div><div class="tc-desc">설정 수량 이하 시 슬랙·카카오로 즉시 알림</div></div></div>
+              <div class="task-card"><div class="tc-ico bg-y">🔄</div><div><div class="tc-name">자동 발주 메일</div><div class="tc-desc">공급사에 자동으로 발주 메일 발송 및 이력 저장</div></div></div>
+              <div class="task-card"><div class="tc-ico bg-y">📊</div><div><div class="tc-name">재고 현황 대시보드</div><div class="tc-desc">전 품목 재고 현황 실시간 모니터링</div></div></div>
+              <div class="task-card"><div class="tc-ico bg-y">🏭</div><div><div class="tc-name">공급사 관리</div><div class="tc-desc">여러 공급사 연락처·조건 통합 관리</div></div></div>
+            </div>
+            <div class="opt-row">
+              <div class="opt-card"><span class="opt-badge tag-v">자동화</span><h4>StockPing 구독</h4><p>재고 알림 & 자동 발주 솔루션. 7일 무료 체험.</p><button class="btn-outline" style="margin-top:12px;width:100%;font-size:12px" onclick="goPage('market')">마켓 보기 →</button></div>
+              <div class="opt-card"><span class="opt-badge tag-g">대행</span><h4>재고 관리 대행</h4><p>담당자가 주 1회 현황 점검 및 발주 처리합니다.</p><button class="btn-outline" style="margin-top:12px;width:100%;font-size:12px" onclick="goPage('intake')">대행 신청 →</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="spanel" id="sp-doc">
+          <div class="sp-head"><div class="sp-title">🧾 서류·행정 처리</div><div class="sp-desc">계약서, 세금계산서, 공문 등 반복 서류 작업을 자동화하거나 대행합니다.</div></div>
+          <div class="sp-body">
+            <div class="task-grid">
+              <div class="task-card"><div class="tc-ico bg-v">🧾</div><div><div class="tc-name">세금계산서 자동 발행</div><div class="tc-desc">홈택스 연동, 거래 데이터 입력 시 자동 발행</div></div></div>
+              <div class="task-card"><div class="tc-ico bg-v">📝</div><div><div class="tc-name">계약서 작성 대행</div><div class="tc-desc">표준 계약서 템플릿 기반 작성 및 검토</div></div></div>
+              <div class="task-card"><div class="tc-ico bg-v">📬</div><div><div class="tc-name">공문·발주서 처리</div><div class="tc-desc">정형화된 공문 자동 생성 및 발송 처리</div></div></div>
+              <div class="task-card"><div class="tc-ico bg-v">🗓️</div><div><div class="tc-name">정기 보고서</div><div class="tc-desc">일·주·월간 정기 보고서 자동 생성 및 배포</div></div></div>
+            </div>
+            <div class="opt-row">
+              <div class="opt-card"><span class="opt-badge tag-v">자동화</span><h4>AutoSlip 구독</h4><p>세금계산서 자동 발행 솔루션. 마켓에서 체험 가능.</p><button class="btn-outline" style="margin-top:12px;width:100%;font-size:12px" onclick="goPage('market')">마켓 보기 →</button></div>
+              <div class="opt-card"><span class="opt-badge tag-g">대행</span><h4>서류 직접 대행</h4><p>워크드 행정 팀이 서류 작성부터 발송까지 처리합니다.</p><button class="btn-outline" style="margin-top:12px;width:100%;font-size:12px" onclick="goPage('intake')">대행 신청 →</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="spanel" id="sp-monitor">
+          <div class="sp-head"><div class="sp-title">🔔 알림·모니터링 자동화</div><div class="sp-desc">브랜드 언급, 경쟁사 동향, 이상 징후를 24시간 자동으로 추적합니다.</div></div>
+          <div class="sp-body">
+            <div class="task-grid">
+              <div class="task-card"><div class="tc-ico bg-g">🔍</div><div><div class="tc-name">키워드 모니터링</div><div class="tc-desc">브랜드명·제품명 언급 실시간 추적 및 알림</div></div></div>
+              <div class="task-card"><div class="tc-ico bg-g">🏴‍☠️</div><div><div class="tc-name">경쟁사 추적</div><div class="tc-desc">경쟁사 가격 변동, 신제품 출시 자동 알림</div></div></div>
+              <div class="task-card"><div class="tc-ico bg-g">⚠️</div><div><div class="tc-name">이상 탐지 알림</div><div class="tc-desc">매출 급락, 트래픽 이상, 오류 발생 즉시 알림</div></div></div>
+              <div class="task-card"><div class="tc-ico bg-g">📰</div><div><div class="tc-name">업계 뉴스 요약</div><div class="tc-desc">관련 뉴스·공시 자동 수집 후 요약 발송</div></div></div>
+            </div>
+            <div class="opt-row">
+              <div class="opt-card"><span class="opt-badge tag-v">자동화</span><h4>WatchBot 구독</h4><p>키워드·경쟁사 모니터링 봇. 7일 무료 체험.</p><button class="btn-outline" style="margin-top:12px;width:100%;font-size:12px" onclick="goPage('market')">마켓 보기 →</button></div>
+              <div class="opt-card"><span class="opt-badge tag-g">대행</span><h4>모니터링 리포트</h4><p>담당자가 주 1회 동향 리포트로 정리해 발송합니다.</p><button class="btn-outline" style="margin-top:12px;width:100%;font-size:12px" onclick="goPage('intake')">대행 신청 →</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ MARKET ══════════ -->
+<div class="page" id="pg-market" style="padding-top:60px">
+  <div class="section">
+    <div class="sec-label">Workd Market</div>
+    <div class="sec-title">워크드 마켓</div>
+    <p class="sec-desc">개발자들이 만든 업무 자동화 솔루션을 7일 무료로 체험하고, 마음에 들면 구독하세요.</p>
+    <div class="mkt-head">
+      <div class="mkt-filters">
+        <button class="mf on" onclick="filterMkt('all',this)">전체</button>
+        <button class="mf" onclick="filterMkt('auto',this)">자동화</button>
+        <button class="mf" onclick="filterMkt('marketing',this)">마케팅</button>
+        <button class="mf" onclick="filterMkt('cs',this)">고객응대</button>
+        <button class="mf" onclick="filterMkt('manage',this)">관리</button>
+      </div>
+    </div>
+    <div class="mkt-grid" id="mkt-grid">
+      <div class="mc" data-cat="auto" onclick="openMktModal('autoslip')">
+        <div class="mc-top"><div class="mc-ico bg-v">🧾</div><span class="mc-tag tag-v">자동화</span></div>
+        <h3>AutoSlip</h3><p>홈택스 연동 세금계산서 자동 발행·발송. 거래 데이터만 입력하면 끝.</p>
+        <div class="mc-foot"><div><div class="mc-stars">★★★★★</div><div class="mc-price">₩29,000<span>/월</span></div></div><button class="mc-btn" id="mc-btn-autoslip">7일 무료체험</button></div>
+      </div>
+      <div class="mc" data-cat="marketing" onclick="openMktModal('postpilot')">
+        <div class="mc-top"><div class="mc-ico bg-r">📣</div><span class="mc-tag tag-r">마케팅</span></div>
+        <h3>PostPilot</h3><p>인스타·카카오채널·블로그 동시 예약 게시 및 성과 분석 자동화 솔루션.</p>
+        <div class="mc-foot"><div><div class="mc-stars">★★★★☆</div><div class="mc-price">₩39,000<span>/월</span></div></div><button class="mc-btn" id="mc-btn-postpilot">7일 무료체험</button></div>
+      </div>
+      <div class="mc" data-cat="cs" onclick="openMktModal('quickdesk')">
+        <div class="mc-top"><div class="mc-ico bg-g">💬</div><span class="mc-tag tag-g">고객응대</span></div>
+        <h3>QuickDesk</h3><p>카카오채널 AI 자동응답 챗봇. 복잡한 문의만 담당자에게 자동 분류 전달.</p>
+        <div class="mc-foot"><div><div class="mc-stars">★★★★★</div><div class="mc-price">₩49,000<span>/월</span></div></div><button class="mc-btn" id="mc-btn-quickdesk">7일 무료체험</button></div>
+      </div>
+      <div class="mc" data-cat="manage" onclick="openMktModal('stockping')">
+        <div class="mc-top"><div class="mc-ico bg-y">📦</div><span class="mc-tag tag-y">재고관리</span></div>
+        <h3>StockPing</h3><p>재고 임계치 도달 시 자동 알림 + 공급사 발주 메일 자동 발송.</p>
+        <div class="mc-foot"><div><div class="mc-stars">★★★★☆</div><div class="mc-price">₩35,000<span>/월</span></div></div><button class="mc-btn" id="mc-btn-stockping">7일 무료체험</button></div>
+      </div>
+      <div class="mc" data-cat="auto" onclick="openMktModal('watchbot')">
+        <div class="mc-top"><div class="mc-ico bg-g">🔍</div><span class="mc-tag tag-g">자동화</span></div>
+        <h3>WatchBot</h3><p>브랜드 키워드, 경쟁사 동향, 업계 뉴스를 24시간 모니터링해 요약 알림.</p>
+        <div class="mc-foot"><div><div class="mc-stars">★★★★☆</div><div class="mc-price">₩25,000<span>/월</span></div></div><button class="mc-btn" id="mc-btn-watchbot">7일 무료체험</button></div>
+      </div>
+      <div class="mc" data-cat="auto" onclick="openMktModal('reportly')">
+        <div class="mc-top"><div class="mc-ico bg-v">📊</div><span class="mc-tag tag-v">자동화</span></div>
+        <h3>Reportly</h3><p>구글 시트·엑셀 데이터를 자동 분석해 매일 아침 리포트 메일로 발송.</p>
+        <div class="mc-foot"><div><div class="mc-stars">★★★★★</div><div class="mc-price">₩19,000<span>/월</span></div></div><button class="mc-btn" id="mc-btn-reportly">7일 무료체험</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ DASHBOARD ══════════ -->
+<div class="page" id="pg-dashboard">
+  <div class="dash">
+    <div class="dash-header">
+      <div><div class="dash-title">안녕하세요, Ray님 👋</div><div class="dash-sub">오늘도 워크드가 당신의 업무를 처리하고 있습니다.</div></div>
+      <button class="btn-primary" onclick="goPage('intake')">+ 새 업무 접수</button>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-n c-g">3</div><div class="kpi-l">운영 중인 업무</div><div class="kpi-chg up">↑ 1 이번 달 추가</div></div>
+      <div class="kpi"><div class="kpi-n" style="color:var(--v)">2</div><div class="kpi-l">구독 중인 솔루션</div><div class="kpi-chg up">₩68,000/월</div></div>
+      <div class="kpi"><div class="kpi-n c-y">48h</div><div class="kpi-l">평균 응답 시간</div><div class="kpi-chg up">↓ 업무 처리 소요</div></div>
+      <div class="kpi"><div class="kpi-n" style="color:var(--text)">5월</div><div class="kpi-l">다음 리포트</div><div class="kpi-chg" style="color:var(--muted)">월간 성과 리포트</div></div>
+    </div>
+    <div class="dash-grid">
+      <div>
+        <div class="dash-card" style="margin-bottom:16px">
+          <div class="dc-title">진행 중인 업무 <span class="dc-badge tag-g">3 운영 중</span></div>
+          <div class="task-row"><div class="tr-ico bg-v">📊</div><div><div class="tr-name">매출 정산 자동화</div><div class="tr-meta">Reportly 구독 · 매일 09:00 리포트 발송</div></div><span class="tr-status st-run">운영 중</span></div>
+          <div class="task-row"><div class="tr-ico bg-g">💬</div><div><div class="tr-name">카카오 CS 챗봇</div><div class="tr-meta">QuickDesk 구독 · 일 평균 23건 자동 처리</div></div><span class="tr-status st-run">운영 중</span></div>
+          <div class="task-row"><div class="tr-ico bg-r">📱</div><div><div class="tr-name">SNS 운영 대행</div><div class="tr-meta">워크드 직접 대행 · 주 3회 게시 예정</div></div><span class="tr-status st-rev">검토 중</span></div>
+        </div>
+        <div class="dash-card">
+          <div class="dc-title">구독 중인 솔루션</div>
+          <div class="sub-grid" style="grid-template-columns:1fr 1fr;gap:12px;margin:0">
+            <div class="sub-card"><div class="sub-ico">📊</div><div class="sub-name">Reportly</div><div class="sub-price">₩19,000/월</div><div class="sub-renew">갱신일 6월 1일</div><div class="sub-actions"><button class="sub-btn sb-dash" onclick="toast('Reportly 대시보드를 엽니다')">대시보드</button><button class="sub-btn sb-cancel" onclick="toast('구독 취소 요청이 접수되었습니다')">취소</button></div></div>
+            <div class="sub-card"><div class="sub-ico">💬</div><div class="sub-name">QuickDesk</div><div class="sub-price">₩49,000/월</div><div class="sub-renew">갱신일 6월 5일</div><div class="sub-actions"><button class="sub-btn sb-dash" onclick="toast('QuickDesk 대시보드를 엽니다')">대시보드</button><button class="sub-btn sb-cancel" onclick="toast('구독 취소 요청이 접수되었습니다')">취소</button></div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="dash-card" style="height:100%">
+          <div class="dc-title">최근 알림 <span class="dc-badge tag-r">3 미확인</span></div>
+          <div class="notif-list">
+            <div class="notif-item" onclick="markRead(this)"><div class="ni-dot" style="background:var(--g)"></div><div><div class="ni-text"><strong>Reportly</strong> — 5월 14일 매출 리포트가 발송되었습니다. 이번 달 누적 ₩3,840,000.</div><div class="ni-time">방금 전</div></div></div>
+            <div class="notif-item" onclick="markRead(this)"><div class="ni-dot" style="background:var(--v)"></div><div><div class="ni-text"><strong>워크드</strong> — SNS 운영 대행 계획서가 준비되었습니다. 검토 후 승인해 주세요.</div><div class="ni-time">2시간 전</div></div></div>
+            <div class="notif-item" onclick="markRead(this)"><div class="ni-dot" style="background:var(--y)"></div><div><div class="ni-text"><strong>QuickDesk</strong> — 어제 CS 처리 현황: 자동 응답 18건, 수동 전달 5건.</div><div class="ni-time">어제</div></div></div>
+            <div class="notif-item" onclick="markRead(this)"><div class="ni-dot" style="background:var(--muted2)"></div><div><div class="ni-text"><strong>워크드</strong> — 4월 월간 성과 리포트가 발행되었습니다.</div><div class="ni-time">3일 전</div></div></div>
+            <div class="notif-item" onclick="markRead(this)"><div class="ni-dot" style="background:var(--muted2)"></div><div><div class="ni-text"><strong>마켓</strong> — StockPing이 새 기능(다수 공급사 관리)을 업데이트했습니다.</div><div class="ni-time">5일 전</div></div></div>
+          </div>
+          <button class="btn-outline" style="width:100%;margin-top:16px;font-size:13px" onclick="goPage('chat')">AI 상담 받기 →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ AI CHAT ══════════ -->
+<div class="page" id="pg-chat">
+  <div class="chat-wrap">
+    <div class="chat-sidebar">
+      <div class="cs-head">
+        <div class="cs-title">AI 상담 기록</div>
+        <button class="new-chat-btn" onclick="newChat()">+ 새 대화 시작</button>
+      </div>
+      <div class="cs-history" id="chat-history">
+        <div class="ch-date">오늘</div>
+        <div class="ch-item on">업무 자동화 상담</div>
+        <div class="ch-date">이전</div>
+        <div class="ch-item" onclick="loadHistory(this,'SNS 운영 관련 질문')">SNS 운영 관련 질문</div>
+        <div class="ch-item" onclick="loadHistory(this,'마켓 솔루션 비교')">마켓 솔루션 비교</div>
+        <div class="ch-item" onclick="loadHistory(this,'요금제 문의')">요금제 문의</div>
+      </div>
+    </div>
+    <div class="chat-main">
+      <div class="chat-header">
+        <div class="cico">🤖</div>
+        <div><h3>WORKD AI 어시스턴트</h3><p>업무 자동화 & 운영 위탁 전문 상담</p></div>
+        <div class="chat-status"><div class="sd"></div>온라인</div>
+      </div>
+      <div class="chat-msgs" id="chat-msgs">
+        <div class="msg ai">
+          <div class="msg-ava">🤖</div>
+          <div>
+            <div class="msg-bubble">안녕하세요! 저는 워크드 AI 어시스턴트입니다. 😊<br><br>귀사의 업무 자동화나 운영 위탁에 대해 무엇이든 질문해 주세요. 어떤 업무를 자동화하거나 맡기고 싶으신가요?</div>
+            <div class="msg-time">지금</div>
+          </div>
+        </div>
+      </div>
+      <div class="chat-input-area">
+        <div class="chat-suggestions" id="chat-sugs">
+          <div class="sug" onclick="sendSug(this)">어떤 업무를 자동화할 수 있나요?</div>
+          <div class="sug" onclick="sendSug(this)">워크드 마켓 솔루션 추천해 주세요</div>
+          <div class="sug" onclick="sendSug(this)">직접 운영 대행은 어떻게 진행되나요?</div>
+          <div class="sug" onclick="sendSug(this)">요금제가 어떻게 되나요?</div>
+        </div>
+        <div class="chat-input-wrap">
+          <textarea class="chat-input" id="chat-in" placeholder="업무 자동화나 위탁에 대해 무엇이든 물어보세요..." rows="1" onkeydown="chatKey(event)" oninput="autoResize(this)"></textarea>
+          <button class="chat-send" id="chat-send-btn" onclick="sendChat()">➤</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ INTAKE ══════════ -->
+<div class="page" id="pg-intake">
+  <div class="intake-wrap">
+    <div class="sec-label">업무 접수</div>
+    <div class="sec-title" style="margin-bottom:32px">업무를 접수해 주세요</div>
+    <div class="step-bar" id="step-bar">
+      <div class="step-dot cur" id="sd1">1</div>
+      <div class="step-line" id="sl1"></div>
+      <div class="step-dot" id="sd2">2</div>
+      <div class="step-line" id="sl2"></div>
+      <div class="step-dot" id="sd3">3</div>
+      <div class="step-line" id="sl3"></div>
+      <div class="step-dot" id="sd4">4</div>
+    </div>
+
+    <!-- Step 1 -->
+    <div class="intake-card" id="is1">
+      <div class="ic-title">기본 정보를 알려주세요</div>
+      <div class="ic-sub">접수하신 내용을 바탕으로 48시간 내 분석 후 솔루션 방향을 제안해드립니다. 첫 상담은 무료입니다.</div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">이름 / 담당자</label><input type="text" class="form-input" id="i-name" placeholder="홍길동"></div>
+        <div class="form-group"><label class="form-label">연락처</label><input type="tel" class="form-input" id="i-phone" placeholder="010-0000-0000"></div>
+      </div>
+      <div class="form-group"><label class="form-label">회사명 / 상호</label><input type="text" class="form-input" id="i-company" placeholder="예) 길동카페, (주)워크드"></div>
+      <div class="form-group"><label class="form-label">이메일</label><input type="email" class="form-input" id="i-email" placeholder="name@company.com"></div>
+      <div class="intake-nav"><div></div><button class="btn-next" onclick="intakeNext(1)">다음 →</button></div>
+    </div>
+    <!-- Step 2 -->
+    <div class="intake-card" id="is2" style="display:none">
+      <div class="ic-title">어떤 업무 카테고리인가요?</div>
+      <div class="ic-sub">해당하는 카테고리를 선택해 주세요. 복수 선택 가능합니다.</div>
+      <div class="cat-grid">
+        <div class="cat-opt" onclick="toggleCat(this)"><div class="cat-opt-ico">📊</div><div class="cat-opt-name">데이터·정산</div><div class="cat-opt-sub">자동화 적합</div></div>
+        <div class="cat-opt" onclick="toggleCat(this)"><div class="cat-opt-ico">📱</div><div class="cat-opt-name">SNS·콘텐츠</div><div class="cat-opt-sub">대행 적합</div></div>
+        <div class="cat-opt" onclick="toggleCat(this)"><div class="cat-opt-ico">💬</div><div class="cat-opt-name">고객 응대</div><div class="cat-opt-sub">자동화 적합</div></div>
+        <div class="cat-opt" onclick="toggleCat(this)"><div class="cat-opt-ico">📦</div><div class="cat-opt-name">발주·재고</div><div class="cat-opt-sub">자동화 적합</div></div>
+        <div class="cat-opt" onclick="toggleCat(this)"><div class="cat-opt-ico">🧾</div><div class="cat-opt-name">서류·행정</div><div class="cat-opt-sub">혼합 적합</div></div>
+        <div class="cat-opt" onclick="toggleCat(this)"><div class="cat-opt-ico">🔔</div><div class="cat-opt-name">알림·모니터링</div><div class="cat-opt-sub">자동화 적합</div></div>
+      </div>
+      <div class="intake-nav"><button class="btn-back" onclick="intakeBack(2)">← 이전</button><button class="btn-next" onclick="intakeNext(2)">다음 →</button></div>
+    </div>
+    <!-- Step 3 -->
+    <div class="intake-card" id="is3" style="display:none">
+      <div class="ic-title">업무를 자세히 알려주세요</div>
+      <div class="ic-sub">현재 어떻게 처리하고 있는지, 어떤 부분이 가장 불편한지 알려주시면 더 정확한 솔루션을 제안해드릴 수 있습니다.</div>
+      <div class="form-group"><label class="form-label">업무 내용</label><textarea class="form-textarea" id="i-desc" placeholder="예) 매일 아침 각 쇼핑몰 매출을 엑셀로 정리하는 데 2시간이 걸립니다. 스마트스토어, 쿠팡, 자사몰 3개 채널의 주문을 통합 정산하고 싶습니다." style="min-height:120px"></textarea></div>
+      <div class="form-group"><label class="form-label">원하는 처리 방식</label>
+        <div class="method-row">
+          <div class="method-card" onclick="selectMethod(this,'auto')"><h4>🤖 자동화 희망</h4><p>시스템이 알아서 처리해주길 원합니다. 마켓 솔루션 또는 맞춤 개발을 원합니다.</p></div>
+          <div class="method-card" onclick="selectMethod(this,'delegate')"><h4>🙌 운영 대행 희망</h4><p>워크드 팀이 직접 담당해서 처리해주길 원합니다.</p></div>
+        </div>
+      </div>
+      <div class="intake-nav"><button class="btn-back" onclick="intakeBack(3)">← 이전</button><button class="btn-next" onclick="intakeNext(3)">다음 →</button></div>
+    </div>
+    <!-- Step 4 -->
+    <div class="intake-card" id="is4" style="display:none">
+      <div class="ic-title">예산 및 일정</div>
+      <div class="ic-sub">희망 예산과 시작 일정을 알려주시면 맞춤 제안을 드릴 수 있습니다.</div>
+      <div class="form-group"><label class="form-label">월 예산 범위</label>
+        <select class="form-select" id="i-budget">
+          <option value="">선택해 주세요</option>
+          <option>~₩50,000 (소규모 자동화)</option>
+          <option>₩50,000~₩200,000 (중규모)</option>
+          <option>₩200,000~₩500,000 (중대규모)</option>
+          <option>₩500,000 이상 (대규모)</option>
+          <option>미정 / 제안에 따라 결정</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">시작 희망 시기</label>
+        <select class="form-select" id="i-timeline">
+          <option value="">선택해 주세요</option>
+          <option>즉시 (1~2주 내)</option>
+          <option>1개월 내</option>
+          <option>2~3개월 내</option>
+          <option>미정</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">추가 요청사항 (선택)</label><textarea class="form-textarea" id="i-extra" placeholder="특별히 요청하실 사항이 있으면 적어주세요." style="min-height:80px"></textarea></div>
+      <div class="intake-nav"><button class="btn-back" onclick="intakeBack(4)">← 이전</button><button class="btn-next" onclick="submitIntake()">접수 완료 →</button></div>
+    </div>
+    <!-- Success -->
+    <div class="intake-card" id="is-done" style="display:none">
+      <div class="success-box">
+        <div class="success-ico">🚀</div>
+        <h3>업무 접수 완료!</h3>
+        <p>접수해 주신 내용을 검토하고 있습니다.<br>48시간 내 담당자가 연락드릴 예정입니다.<br>대시보드에서 진행 상황을 확인하세요.</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <button class="btn-primary" onclick="goPage('dashboard')">대시보드 보기</button>
+          <button class="btn-outline" onclick="goPage('chat')">AI 상담 받기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ DEVELOPER ══════════ -->
+<div class="page" id="pg-developer" style="padding-top:60px">
+  <div class="dev-wrap">
+    <div class="dev-hero">
+      <div>
+        <div class="sec-label">For Developers</div>
+        <div class="dh-title">개발한 툴로<br><span class="c-g">수익을 만드세요</span></div>
+        <p class="dh-desc">워크드 마켓에 솔루션을 등록하면 기업 고객과 연결되고, 구독료의 70%가 매월 정산됩니다.</p>
+        <ul class="benefit-list">
+          <li><div class="bl-ico bg-g">💰</div><div><strong>구독료의 70%</strong>가 개발자에게 귀속됩니다. 매월 25일 자동 정산.</div></li>
+          <li><div class="bl-ico bg-v">🧪</div><div>워크드 <strong>운영팀이 QA를 지원</strong>합니다. 개발에만 집중하세요.</div></li>
+          <li><div class="bl-ico bg-r">📣</div><div>의뢰자 매칭 시 <strong>워크드가 먼저 추천</strong>합니다. 영업 없이 고객 연결.</div></li>
+          <li><div class="bl-ico bg-y">📋</div><div>실사용 기업들의 <strong>피드백 직접 수집</strong>으로 제품을 빠르게 개선.</div></li>
+        </ul>
+        <button class="btn-primary" onclick="openDevModal()">개발자 파트너 신청</button>
+      </div>
+      <div>
+        <div class="dev-stats" style="margin-bottom:16px">
+          <div class="dev-stat"><div class="ds-n c-g">70%</div><div class="ds-l">개발자 수익 배분</div></div>
+          <div class="dev-stat"><div class="ds-n c-v">7일</div><div class="ds-l">무료 트라이얼 기본</div></div>
+          <div class="dev-stat"><div class="ds-n" style="color:var(--y)">QA</div><div class="ds-l">운영팀 검수 지원</div></div>
+          <div class="dev-stat"><div class="ds-n c-r">∞</div><div class="ds-l">등록 솔루션 무제한</div></div>
+        </div>
+        <div class="code-terminal">
+          <div class="ct-bar"><div class="ct-dot" style="background:#ff5f57"></div><div class="ct-dot" style="background:#febc2e"></div><div class="ct-dot" style="background:#28c840"></div><span class="ct-title">market_register.json</span></div>
+          <div class="ct-body">
+            <span class="ct-comment"># 마켓 등록 조건</span><br>
+            <span class="ct-key">완성된 작동 솔루션</span> <span class="ct-val">✓</span><br>
+            <span class="ct-key">관리자 대시보드</span> <span class="ct-val">✓</span><br>
+            <span class="ct-key">한국어 지원</span> <span class="ct-val">✓</span><br>
+            <span class="ct-key">1개월 무상 A/S</span> <span class="ct-val">✓</span><br>
+            <span class="ct-key">보안 준수</span> <span class="ct-val">✓</span><br>
+            <br>
+            <span class="ct-comment"># 정산 구조</span><br>
+            <span class="ct-str">구독료</span> × <span class="ct-val">0.70</span> = <span class="ct-key">개발자 수익</span><br>
+            <span class="ct-str">정산일</span>: <span class="ct-val">매월 25일</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="dev-reg-form">
+      <div class="dreg-title">솔루션 등록 신청</div>
+      <div class="dreg-sub">기본 정보를 입력하시면 담당자가 연락드립니다.</div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">개발자 이름</label><input type="text" class="form-input" id="d-name" placeholder="이름"></div>
+        <div class="form-group"><label class="form-label">이메일</label><input type="email" class="form-input" id="d-email" placeholder="dev@example.com"></div>
+      </div>
+      <div class="form-group"><label class="form-label">솔루션 이름</label><input type="text" class="form-input" id="d-solname" placeholder="예) AutoSlip, QuickDesk"></div>
+      <div class="form-group"><label class="form-label">솔루션 카테고리</label>
+        <select class="form-select" id="d-cat">
+          <option value="">카테고리 선택</option>
+          <option>데이터·정산 자동화</option><option>SNS·마케팅</option><option>고객 응대</option><option>재고·발주 관리</option><option>서류·행정</option><option>알림·모니터링</option><option>기타</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">솔루션 설명</label><textarea class="form-textarea" id="d-desc" placeholder="어떤 문제를 해결하는 솔루션인지 간략히 설명해 주세요."></textarea></div>
+      <div class="form-group"><label class="form-label">희망 가격</label><input type="text" class="form-input" id="d-price" placeholder="예) ₩29,000/월"></div>
+      <button class="form-submit" onclick="submitDev()">등록 신청하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PRICING ══════════ -->
+<div class="page" id="pg-pricing" style="padding-top:60px">
+  <div class="section">
+    <div class="sec-label">Pricing</div>
+    <div class="sec-title">투명한 요금제</div>
+    <p class="sec-desc">필요한 만큼만, 부담 없이 시작하세요. 첫 상담은 무료입니다.</p>
+    <div class="price-grid">
+      <div class="pc">
+        <div class="pc-name">Starter</div>
+        <div class="pc-price">무료<sub style="font-size:13px">상담</sub></div>
+        <div class="pc-unit">첫 상담 + 솔루션 제안</div>
+        <div class="pc-div"></div>
+        <ul class="pc-feats">
+          <li>업무 분석 1회</li><li>솔루션 방향 제안서</li><li>마켓 솔루션 7일 체험</li>
+          <li class="off">전담 매니저 배정</li><li class="off">대시보드 운영 현황</li><li class="off">월간 성과 리포트</li>
+        </ul>
+        <button class="pc-btn" onclick="goPage('intake')">무료 시작하기</button>
+      </div>
+      <div class="pc feat">
+        <div class="pc-badge">가장 인기</div>
+        <div class="pc-name">Growth</div>
+        <div class="pc-price">₩99,000<sub>/월~</sub></div>
+        <div class="pc-unit">업무 규모에 따라 책정</div>
+        <div class="pc-div"></div>
+        <ul class="pc-feats">
+          <li>업무 분석 무제한</li><li>솔루션 자동 연결</li><li>마켓 솔루션 10% 할인</li>
+          <li>전담 매니저 배정</li><li>대시보드 운영 현황</li><li>월간 성과 리포트</li>
+        </ul>
+        <button class="pc-btn" onclick="goPage('intake')">시작하기</button>
+      </div>
+      <div class="pc">
+        <div class="pc-name">Enterprise</div>
+        <div class="pc-price">별도<sub style="font-size:13px">협의</sub></div>
+        <div class="pc-unit">팀 규모 10인+ 기업</div>
+        <div class="pc-div"></div>
+        <ul class="pc-feats">
+          <li>전사 업무 자동화 컨설팅</li><li>전담 운영 팀 배정</li><li>마켓 솔루션 20% 할인</li>
+          <li>전담 매니저 + 임원 보고</li><li>실시간 대시보드 API</li><li>맞춤 월간 보고서</li>
+        </ul>
+        <button class="pc-btn" onclick="toast('엔터프라이즈 문의가 접수되었습니다 👋')">도입 문의하기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ MODALS ══════════ -->
+<!-- Market Detail Modal -->
+<div class="overlay" id="mkt-modal" onclick="closeOverlay(event,'mkt-modal')">
+  <div class="modal mmodal-big" style="position:relative">
+    <button class="modal-x" onclick="closeModal('mkt-modal')">✕</button>
+    <div class="mm-head" id="mm-head"></div>
+    <div class="mm-body" id="mm-body"></div>
+    <div class="mm-foot">
+      <button class="btn-primary" id="mm-cta" onclick="">7일 무료 체험 시작</button>
+      <button class="btn-outline" onclick="closeModal('mkt-modal')">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- Developer Modal -->
+<div class="overlay" id="dev-modal" onclick="closeOverlay(event,'dev-modal')">
+  <div class="modal">
+    <button class="modal-x" onclick="closeModal('dev-modal')">✕</button>
+    <h2>개발자 파트너 신청</h2>
+    <p class="msub">솔루션을 마켓에 등록하고 매월 구독료의 70%를 받으세요.</p>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">이름</label><input type="text" class="form-input" id="dm-name" placeholder="이름"></div>
+      <div class="form-group"><label class="form-label">이메일</label><input type="email" class="form-input" id="dm-email" placeholder="dev@example.com"></div>
+    </div>
+    <div class="form-group"><label class="form-label">깃허브 또는 포트폴리오 URL</label><input type="url" class="form-input" id="dm-url" placeholder="https://github.com/yourname"></div>
+    <div class="form-group"><label class="form-label">보유 솔루션 간단 소개</label><textarea class="form-textarea" id="dm-intro" placeholder="어떤 솔루션을 갖고 계신지 간략히 소개해 주세요." style="min-height:80px"></textarea></div>
+    <button class="form-submit" onclick="submitDevModal()">신청 완료</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast">
+  <span id="toast-ico">✅</span>
+  <span id="toast-msg">완료되었습니다</span>
+</div>
+
+<script>
+// ══ STATE ══
+const subs = new Set();
+const chatHistory = [];
+let intakeStep = 1;
+let selectedMethod = '';
+let aiTyping = false;
+
+// ══ PAGE NAV ══
+function goPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('pg-' + id).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l => {
+    l.classList.toggle('active', l.textContent === {
+      home:'홈', services:'서비스', market:'마켓', developer:'개발자', pricing:'요금제', chat:'AI 상담', dashboard:'대시보드'
+    }[id]);
+  });
+  window.scrollTo(0, 0);
+  if (id === 'chat' && chatHistory.length === 0) initChatSuggestions();
+}
+
+// ══ SERVICE TABS ══
+function showSvc(id, el) {
+  document.querySelectorAll('.spanel').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.stab').forEach(t => t.classList.remove('on'));
+  document.getElementById('sp-' + id).classList.add('on');
+  el.classList.add('on');
+}
+
+// ══ MARKET ══
+function filterMkt(cat, el) {
+  document.querySelectorAll('.mf').forEach(b => b.classList.remove('on'));
+  el.classList.add('on');
+  document.querySelectorAll('.mc').forEach(c => {
+    c.style.display = (cat === 'all' || c.dataset.cat === cat) ? '' : 'none';
+  });
+}
+
+const mktData = {
+  autoslip:{ ico:'🧾', cls:'bg-v', tag:'tag-v', tagName:'자동화', title:'AutoSlip', subtitle:'세금계산서 자동 발행 & 발송', desc:'홈택스 API 연동으로 거래 데이터 입력 즉시 세금계산서를 자동 발행·발송합니다. 수동 발급에 들이던 시간을 95% 줄일 수 있습니다.', price:'₩29,000/월', feats:['홈택스 API 직접 연동','거래처별 자동 발행 설정','발송 이력 대시보드','월간 정산 리포트 자동 생성','이메일·SMS 자동 발송'] },
+  postpilot:{ ico:'📣', cls:'bg-r', tag:'tag-r', tagName:'마케팅', title:'PostPilot', subtitle:'SNS 스케줄링 & 성과 분석', desc:'인스타그램, 카카오채널, 네이버 블로그를 한 곳에서 예약 게시하고 성과를 자동 분석합니다.', price:'₩39,000/월', feats:['멀티채널 동시 예약 게시','AI 최적 시간대 제안','도달률·참여율 통합 분석','주간 성과 리포트 자동 발송','해시태그 추천'] },
+  quickdesk:{ ico:'💬', cls:'bg-g', tag:'tag-g', tagName:'고객응대', title:'QuickDesk', subtitle:'카카오톡 AI 자동응답 챗봇', desc:'자주 묻는 질문의 80%를 AI가 자동 응답하고, 복잡한 문의만 담당자에게 전달합니다.', price:'₩49,000/월', feats:['카카오채널 직접 연동','AI 자동응답 설정 UI','문의 유형 자동 분류','슬랙·메일 담당자 알림','응답률·처리시간 통계'] },
+  stockping:{ ico:'📦', cls:'bg-y', tag:'tag-y', tagName:'재고관리', title:'StockPing', subtitle:'재고 알림 & 자동 발주', desc:'재고가 임계치 이하로 떨어지면 즉시 알림을 보내고, 설정 시 공급사에 발주 메일을 자동 발송합니다.', price:'₩35,000/월', feats:['품목별 임계치 설정','슬랙·카카오·이메일 알림','공급사 자동 발주 메일','재고 현황 대시보드','발주 이력 엑셀 다운로드'] },
+  watchbot:{ ico:'🔍', cls:'bg-g', tag:'tag-g', tagName:'자동화', title:'WatchBot', subtitle:'키워드·경쟁사 모니터링', desc:'브랜드 키워드 언급, 경쟁사 가격 변동, 업계 뉴스를 24시간 자동 추적해 요약 알림으로 받습니다.', price:'₩25,000/월', feats:['키워드 무제한 등록','경쟁사 사이트 크롤링','네이버·구글 뉴스 수집','일간 요약 알림 발송','언급량 트렌드 차트'] },
+  reportly:{ ico:'📊', cls:'bg-v', tag:'tag-v', tagName:'자동화', title:'Reportly', subtitle:'자동 데이터 리포트 메일', desc:'구글 시트 또는 엑셀을 연동하면 매일 아침 데이터를 자동 분석해 정리된 리포트를 메일로 발송합니다.', price:'₩19,000/월', feats:['구글 시트·엑셀 연동','자동 차트 생성','일·주·월간 발송 설정','수신자 다수 설정','커스텀 리포트 템플릿'] },
+};
+
+function openMktModal(id) {
+  const d = mktData[id];
+  const subscribed = subs.has(id);
+  document.getElementById('mm-head').innerHTML = `
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;padding-right:32px">
+      <div class="mc-ico ${d.cls}" style="width:50px;height:50px;font-size:24px">${d.ico}</div>
+      <div><span class="mc-tag ${d.tag}" style="display:inline-block;margin-bottom:6px">${d.tagName}</span>
+      <div style="font-size:18px;font-weight:800;letter-spacing:-.02em">${d.title}</div>
+      <div style="font-size:13px;color:var(--muted)">${d.subtitle}</div></div>
+    </div>
+    <p style="font-size:14px;color:var(--muted);line-height:1.8">${d.desc}</p>`;
+  document.getElementById('mm-body').innerHTML = `
+    <p style="font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--muted2);text-transform:uppercase;margin-bottom:10px">주요 기능</p>
+    <div class="chip-wrap">${d.feats.map(f=>`<span class="chip">${f}</span>`).join('')}</div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:18px;padding:16px 18px;background:var(--bg3);border:1px solid var(--line);border-radius:10px">
+      <span style="font-size:13px;color:var(--muted)">월 구독 요금</span>
+      <span style="font-family:'DM Mono',monospace;font-size:22px;font-weight:500">${d.price}</span>
+    </div>
+    <div class="trial-box"><div class="tb-ico">🎁</div><div class="tb-txt"><strong>7일 무료 체험</strong>이 포함됩니다. 체험 기간 내 언제든 취소 가능하며, 만족하지 않으면 비용이 청구되지 않습니다.</div></div>`;
+  const cta = document.getElementById('mm-cta');
+  if (subscribed) {
+    cta.textContent = '✓ 구독 중';
+    cta.style.background = 'var(--gl)';
+    cta.style.color = 'var(--g)';
+    cta.onclick = () => {};
+  } else {
+    cta.textContent = '7일 무료 체험 시작';
+    cta.style.background = '';
+    cta.style.color = '';
+    cta.onclick = () => subscribeTo(id, d.title);
+  }
+  document.getElementById('mkt-modal').classList.add('open');
+}
+
+function subscribeTo(id, name) {
+  subs.add(id);
+  const btn = document.getElementById('mc-btn-' + id);
+  if (btn) { btn.textContent = '✓ 체험 중'; btn.className = 'mc-subscribed'; }
+  closeModal('mkt-modal');
+  toast(`${name} 7일 무료 체험이 시작되었습니다 🎉`);
+  // Update dashboard notif dot
+  document.querySelector('.notif-dot') && (document.querySelector('.notif-dot').style.display = 'block');
+}
+
+// ══ INTAKE ══
+function intakeNext(step) {
+  if (step === 1) {
+    const name = document.getElementById('i-name').value.trim();
+    const phone = document.getElementById('i-phone').value.trim();
+    const company = document.getElementById('i-company').value.trim();
+    if (!name || !company) { toast('이름과 회사명을 입력해 주세요','⚠️'); return; }
+  }
+  if (step === 2) {
+    const sel = document.querySelectorAll('.cat-opt.sel');
+    if (sel.length === 0) { toast('카테고리를 하나 이상 선택해 주세요','⚠️'); return; }
+  }
+  if (step === 3) {
+    if (!selectedMethod) { toast('처리 방식을 선택해 주세요','⚠️'); return; }
+    const desc = document.getElementById('i-desc').value.trim();
+    if (!desc) { toast('업무 내용을 입력해 주세요','⚠️'); return; }
+  }
+  document.getElementById('is'+step).style.display = 'none';
+  intakeStep = step + 1;
+  const next = document.getElementById('is'+intakeStep);
+  if (next) { next.style.display = 'block'; }
+  updateStepBar(intakeStep);
+}
+function intakeBack(step) {
+  document.getElementById('is'+step).style.display = 'none';
+  intakeStep = step - 1;
+  document.getElementById('is'+intakeStep).style.display = 'block';
+  updateStepBar(intakeStep);
+}
+function updateStepBar(cur) {
+  for (let i=1;i<=4;i++) {
+    const d = document.getElementById('sd'+i);
+    d.classList.remove('done','cur');
+    if (i < cur) d.classList.add('done');
+    else if (i === cur) d.classList.add('cur');
+    if (i < 4) {
+      const l = document.getElementById('sl'+i);
+      l.classList.toggle('done', i < cur);
+    }
+  }
+}
+function toggleCat(el) { el.classList.toggle('sel'); }
+function selectMethod(el, val) {
+  document.querySelectorAll('.method-card').forEach(m => m.classList.remove('sel'));
+  el.classList.add('sel');
+  selectedMethod = val;
+}
+function submitIntake() {
+  const budget = document.getElementById('i-budget').value;
+  if (!budget) { toast('예산 범위를 선택해 주세요','⚠️'); return; }
+  document.getElementById('is4').style.display = 'none';
+  document.getElementById('is-done').style.display = 'block';
+  document.querySelectorAll('[id^=sd]').forEach(d => d.classList.add('done'));
+  document.querySelectorAll('[id^=sl]').forEach(l => l.classList.add('done'));
+}
+
+// ══ AI CHAT ══
+function initChatSuggestions() {}
+
+const chatSysPrompt = `당신은 "워크드(WORKD)" 서비스의 AI 어시스턴트입니다. 워크드는 기업·개인·자영업자의 반복 업무를 접수받아 자동화 솔루션을 제안하거나 직접 운영 대행을 해주는 플랫폼입니다.
+
+워크드 마켓에는 개발자들이 만든 다음 솔루션들이 있습니다:
+- AutoSlip (₩29,000/월): 세금계산서 자동 발행 (홈택스 연동)
+- PostPilot (₩39,000/월): SNS 스케줄링 & 성과 분석
+- QuickDesk (₩49,000/월): 카카오톡 AI 챗봇
+- StockPing (₩35,000/월): 재고 알림 & 자동 발주
+- WatchBot (₩25,000/월): 키워드·경쟁사 모니터링
+- Reportly (₩19,000/월): 자동 데이터 리포트 메일
+
+요금제:
+- Starter: 무료 (첫 상담 + 솔루션 제안)
+- Growth: ₩99,000/월~ (전담 매니저, 대시보드, 월간 리포트)
+- Enterprise: 별도 협의
+
+개발자 파트너: 솔루션 등록 시 구독료의 70% 지급, 매월 25일 정산.
+
+사용자의 업무 자동화 및 위탁 관련 질문에 친절하고 전문적으로 답변하세요. 한국어로 자연스럽게 대화하고, 필요시 관련 솔루션이나 서비스를 추천하세요. 답변은 간결하고 실용적으로 해주세요.`;
+
+async function sendChat() {
+  const input = document.getElementById('chat-in');
+  const msg = input.value.trim();
+  if (!msg || aiTyping) return;
+  input.value = '';
+  input.style.height = '';
+  document.getElementById('chat-sugs').style.display = 'none';
+  addMsg('user', msg);
+  chatHistory.push({ role:'user', content:msg });
+  showTyping();
+  document.getElementById('chat-send-btn').disabled = true;
+  aiTyping = true;
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: chatSysPrompt,
+        messages: chatHistory
+      })
+    });
+    const data = await res.json();
+    const reply = data.content?.[0]?.text || '죄송합니다, 잠시 문제가 발생했습니다. 다시 시도해 주세요.';
+    removeTyping();
+    addMsg('ai', reply);
+    chatHistory.push({ role:'assistant', content:reply });
+    // Add history item
+    if (chatHistory.length === 2) {
+      const hi = document.createElement('div');
+      hi.className = 'ch-item on';
+      hi.textContent = msg.length > 18 ? msg.slice(0,18)+'...' : msg;
+      document.getElementById('chat-history').insertBefore(hi, document.querySelector('.ch-date'));
+    }
+  } catch(e) {
+    removeTyping();
+    addMsg('ai', '⚠️ 연결에 문제가 발생했습니다. 잠시 후 다시 시도해 주세요.');
+  }
+  aiTyping = false;
+  document.getElementById('chat-send-btn').disabled = false;
+}
+
+function addMsg(role, text) {
+  const msgs = document.getElementById('chat-msgs');
+  const now = new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'});
+  const div = document.createElement('div');
+  div.className = `msg ${role}`;
+  const formattedText = text.replace(/\n/g,'<br>');
+  div.innerHTML = role === 'ai'
+    ? `<div class="msg-ava">🤖</div><div><div class="msg-bubble">${formattedText}</div><div class="msg-time">${now}</div></div>`
+    : `<div class="msg-ava">👤</div><div><div class="msg-bubble">${formattedText}</div><div class="msg-time">${now}</div></div>`;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function showTyping() {
+  const msgs = document.getElementById('chat-msgs');
+  const div = document.createElement('div');
+  div.className = 'msg ai'; div.id = 'typing-msg';
+  div.innerHTML = `<div class="msg-ava">🤖</div><div><div class="msg-bubble"><div class="typing-ind"><span></span><span></span><span></span></div></div></div>`;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+function removeTyping() {
+  document.getElementById('typing-msg')?.remove();
+}
+
+function chatKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChat(); }
+}
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+}
+function sendSug(el) {
+  document.getElementById('chat-in').value = el.textContent;
+  sendChat();
+}
+function newChat() {
+  chatHistory.length = 0;
+  document.getElementById('chat-msgs').innerHTML = '';
+  document.getElementById('chat-sugs').style.display = 'flex';
+  addMsg('ai', '안녕하세요! 새 대화를 시작합니다. 😊\n\n업무 자동화나 운영 위탁에 대해 무엇이든 질문해 주세요.');
+  document.querySelectorAll('.ch-item').forEach(i => i.classList.remove('on'));
+}
+function loadHistory(el, title) {
+  document.querySelectorAll('.ch-item').forEach(i => i.classList.remove('on'));
+  el.classList.add('on');
+  chatHistory.length = 0;
+  document.getElementById('chat-msgs').innerHTML = '';
+  document.getElementById('chat-sugs').style.display = 'none';
+  addMsg('ai', `"${title}" 관련 이전 대화를 불러왔습니다.\n\n추가로 궁금한 점이 있으시면 언제든 질문해 주세요!`);
+}
+
+// ══ DEVELOPER ══
+function openDevModal() { document.getElementById('dev-modal').classList.add('open'); }
+function submitDevModal() {
+  const name = document.getElementById('dm-name').value.trim();
+  const email = document.getElementById('dm-email').value.trim();
+  if (!name || !email) { toast('이름과 이메일을 입력해 주세요','⚠️'); return; }
+  closeModal('dev-modal');
+  toast('개발자 파트너 신청이 완료되었습니다 🎉');
+}
+function submitDev() {
+  const name = document.getElementById('d-name').value.trim();
+  const email = document.getElementById('d-email').value.trim();
+  const solname = document.getElementById('d-solname').value.trim();
+  if (!name || !email || !solname) { toast('필수 항목을 입력해 주세요','⚠️'); return; }
+  toast('솔루션 등록 신청이 완료되었습니다 🎉');
+  ['d-name','d-email','d-solname','d-cat','d-desc','d-price'].forEach(id => { const el = document.getElementById(id); if(el) el.value=''; });
+}
+
+// ══ MODAL UTILS ══
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function closeOverlay(e, id) { if (e.target.id === id) closeModal(id); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.overlay.open').forEach(m => m.classList.remove('open')); });
+
+// ══ DASHBOARD ══
+function markRead(el) {
+  el.querySelector('.ni-dot').style.background = 'var(--muted2)';
+  el.style.opacity = '0.6';
+  toast('알림을 확인했습니다');
+}
+
+// ══ TOAST ══
+function toast(msg, ico='✅') {
+  document.getElementById('toast-msg').textContent = msg;
+  document.getElementById('toast-ico').textContent = ico;
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 3200);
+}
+</script>
+</body>
+</html>
